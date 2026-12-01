@@ -39,11 +39,17 @@ Spec 的內容（功能範圍、場景、不在範圍的項目）由**使用者*
 把以下資訊帶入 propose 對話：
 - `read-issue` 整理出的需求重點
 - `/opsx:explore` 探索出的技術方案與取捨分析
-- `/opsx:explore` 步驟 5 產出的 Given-When-Then 場景草稿
+- `/opsx:explore` 步驟 6 產出的 Given-When-Then 場景草稿
+- `/opsx:explore` 步驟 2 列出的會受影響的既有 requirement
 - Figma 設計摘要（如有）
 - 確認的修改範圍與檔案清單
 
 讓 OpenSpec 引導產出各個 artifact。
+
+### 既有 capability 優先
+
+- 需求能放進既有 capability 時，用 `MODIFIED`（或 `ADDED` 到該 capability 底下）修改既有 spec，不另開新 capability
+- 確定要新增 capability 時，在 `proposal.md` 說明為什麼不能放進既有的 capability（例如職責不同、既有 capability 範圍會因此失焦）
 
 ---
 
@@ -61,7 +67,7 @@ Spec 的內容（功能範圍、場景、不在範圍的項目）由**使用者*
 - 效能、相容性、安全性等既有限制或本次改動需遵守的限制
 
 ### 3.4 Given-When-Then 關鍵場景（正式版）
-將 `/opsx:explore` 步驟 5 的場景草稿，整理、補齊、寫成正式版本，格式：
+將 `/opsx:explore` 步驟 6 的場景草稿，整理、補齊、寫成正式版本，格式：
 
 ```
 ### 場景：<場景名稱>
@@ -116,6 +122,7 @@ Then <預期結果>
 
 ## 完成條件
 - `openspec/changes/<change-name>/` 資料夾已建立
+- 能修改既有 capability 的部分已用 `MODIFIED`／`ADDED` 修改既有 spec；新增的 capability 已在 `proposal.md` 說明為何不能放進既有的
 - Spec 已包含：功能範圍、API／介面設計、限制、Given-When-Then 場景、明確「不在範圍」項目
 - AI 已完成場景完整性與一致性檢查，結果已提交使用者
 - tasks.md 中的實作清單已向使用者說明
