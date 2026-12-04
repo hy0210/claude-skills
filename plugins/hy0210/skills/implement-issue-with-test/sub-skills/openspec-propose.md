@@ -46,6 +46,12 @@ Spec 的內容（功能範圍、場景、不在範圍的項目）由**使用者*
 
 讓 OpenSpec 引導產出各個 artifact。
 
+`tasks.md` 中需要依 Figma 修改的任務，在任務結尾附上對應的 Figma 節點連結，例如：
+
+```
+- [ ] 2.1 more 按鈕樣式（Figma: <節點連結>）
+```
+
 ### 既有 capability 優先
 
 - 需求能放進既有 capability 時，用 `MODIFIED`（或 `ADDED` 到該 capability 底下）修改既有 spec，不另開新 capability
