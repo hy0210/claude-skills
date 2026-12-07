@@ -21,6 +21,7 @@ hy0210 的個人 Claude Code skill，打包成單一 plugin `hy0210`。
 | `/hy0210:implement-issue` | 依 issue 實作的完整流程（需 OpenSpec） |
 | `/hy0210:implement-issue-with-test` | TDD 版 issue 實作流程（需 OpenSpec） |
 | `/hy0210:finalize-issue` | 實作完成後的收尾：精簡 → code review → OpenSpec 歸檔，每階段 commit |
+| `/hy0210:plan-feature-mattpocock` | PM 需求 + Figma → 釐清需求 → spec issue → 拆 ticket，PM 回覆後同步更新 issue |
 | `/hy0210:coderabbit-review-triage` | CodeRabbit review 建議分析 |
 
 ## 更新流程
