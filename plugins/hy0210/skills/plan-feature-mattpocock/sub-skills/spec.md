@@ -30,7 +30,7 @@
 
 寫入 scratchpad 的 `spec.md`：
 
-- 標題格式：`[調整] …`
+- 標題格式：`[<PM issue 編號>] …`，例如 `[W1106] WAVE Push：建議採取策略區塊介面優化`。
 - Out of Scope 取自 `decisions.md` 的「Out of Scope」。
 - Further Notes 列出未決事項（含已寄出問卷、等 PM 回覆的題目）和文案矛盾。
 - **設計流程不會提供色票**：顏色一律照專案現有色彩變數加上 Figma 實作；同一個用途沿用原本開發時用的顏色。不要把「等色票」列為阻塞項目。
@@ -46,7 +46,7 @@
 1. 用 `gh label list --repo <owner>/<repo>` 確認要用的 label 都存在。不存在就停下來問，不要自行建立 label。
 2. 建立 issue：
    ```bash
-   gh issue create --repo <owner>/<repo> --title "[調整] …" --body-file <scratchpad>/…/spec.md --label <label>
+   gh issue create --repo <owner>/<repo> --title "[<PM issue 編號>] …" --body-file <scratchpad>/…/spec.md --label <label>
    ```
 3. 記下 issue number，並取得 issue id（步驟 5 掛 sub-issue 要用）：
    ```bash
