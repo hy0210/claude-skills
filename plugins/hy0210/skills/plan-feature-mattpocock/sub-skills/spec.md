@@ -31,6 +31,7 @@
 寫入 scratchpad 的 `spec.md`：
 
 - 標題格式：`[<PM issue 編號>] …`，例如 `[W1106] WAVE Push：建議採取策略區塊介面優化`。
+- 不寫 to-spec 範本的 User Stories 章節。
 - Out of Scope 取自 `decisions.md` 的「Out of Scope」。
 - Further Notes 列出未決事項（含已寄出問卷、等 PM 回覆的題目）和文案矛盾。
 - **設計流程不會提供色票**：顏色一律照專案現有色彩變數加上 Figma 實作；同一個用途沿用原本開發時用的顏色。不要把「等色票」列為阻塞項目。
