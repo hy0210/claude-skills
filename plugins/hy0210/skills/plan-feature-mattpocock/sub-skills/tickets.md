@@ -53,9 +53,9 @@
 
 1. 建立 issue：
    ```bash
-   gh issue create --repo <owner>/<repo> --title "[<PM issue 編號>] …" --body-file <ticket 檔案> --label <label>
+   gh issue create --repo <owner>/<repo> --title "<type> [FE] [<PM issue 編號>] …" --body-file <ticket 檔案> --label <label>
    ```
-   標題沿用 spec 的 PM issue 編號，例如 `[W1269] GA 事件 PR1：基礎與既有埋點修正`。
+   標題格式同 spec，沿用同一個 PM issue 編號，例如 `feat [FE] [W1288] 後台：POPUP 預覽`。
 2. 取得新 issue 的 id：`gh api repos/<owner>/<repo>/issues/<number> --jq .id`，number 與 id 寫入 `issue-map.md`。
 3. 掛成 spec issue 的 sub-issue（`sub_issue_id` 填 **id，不是 number**）：
    ```bash
