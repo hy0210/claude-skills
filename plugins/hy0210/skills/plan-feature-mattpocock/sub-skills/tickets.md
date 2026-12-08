@@ -43,7 +43,7 @@
   並註明：前端可以先用 mock 開發，驗收時接真 API，外部依賴不擋開工。
 - 依賴改用原生 blocked-by 設定，body 不寫「Blocked by」區塊。
 
-全部 body 給使用者確認後才發布。
+寫完對每張 ticket 執行 `code -r "<ticket 檔案完整路徑>"` 在 VS Code 開檔，全部 body 給使用者確認後才發布。
 
 ---
 
