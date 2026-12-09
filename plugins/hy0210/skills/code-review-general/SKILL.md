@@ -14,7 +14,8 @@ description: 在使用者要求 code review、review 變更、review PR 或呼�
 ### 1.1 Base Branch
 
 - 列出候選 branch，供使用者選擇。
-- 候選列出 `version/`、`dev` 開頭的 branch 與 `main`；版號最新的 `version/*` 標為建議（依 semver 逐段比較數字，如 `3.10.0` > `3.4.0`）。
+- 先找前一個 issue 的收尾點：執行 `git log --format='%h %s' <最新 version 分支>..HEAD`，找 subject 符合 `^docs\(openspec\): 歸檔` 的 commit，並排除 issue 編號（subject 結尾的 `#數字`）與 HEAD subject 相同的那筆。有的話，取最近一個列為第一個選項並標「(Recommended)」，說明寫出它對應的 issue 編號，表示只審該 issue 之後的變更。
+- 接著列出 `version/`、`dev` 開頭的 branch 與 `main`；版號最新的 `version/*` 標為建議（依 semver 逐段比較數字，如 `3.10.0` > `3.4.0`）。有歸檔 commit 時，建議標記給歸檔 commit。
 - 完全找不到候選 → 請使用者提供，不要猜測。
 - 使用者指定其他 branch 時，照其指定。
 
@@ -30,9 +31,10 @@ description: 在使用者要求 code review、review 變更、review PR 或呼�
 
 ## 2. 執行審查
 
-1. 依 1.1 取得 diff 與變更檔案清單。
+1. 依 1.1 取得 diff 與變更檔案清單：審查範圍一律是 `<base>..HEAD`，檔案清單用 `git diff --name-only <base>..HEAD`。
 2. 依 1.2 過濾範圍；為空則告知並結束。
-3. 以 1.3 的 effort 等級，用原生 `/code-review` 邏輯審查。若有多個 agent 各自產出建議，合併去重後統一編號。
+3. 以 1.3 的 effort 等級，用原生 `/code-review` 邏輯審查。交給 `/code-review` 或任何審查子代理時，一律傳明確範圍 `<base>..HEAD`（例如 `high 1314e914..HEAD`），並註明這是 diff 範圍、不是單一 commit。若有多個 agent 各自產出建議，合併去重後統一編號。
+4. 回報前做範圍檢查：每條發現的檔案都要在步驟 2 篩選後的檔案清單裡。任何一條不在清單裡，整輪視為審錯範圍，結果不回報，修正範圍後重跑一次；重跑仍有範圍外的發現，就停下來告訴使用者。
 
 ## 3. 回報格式
 
