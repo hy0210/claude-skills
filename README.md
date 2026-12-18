@@ -24,6 +24,7 @@ hy0210 的個人 Claude Code skill，打包成單一 plugin `hy0210`。
 | `/hy0210:plan-feature-mattpocock` | PM 需求 + Figma → 釐清需求 → spec issue → 拆 ticket，PM 回覆後同步更新 issue |
 | `/hy0210:coderabbit-review-triage` | CodeRabbit review 建議分析 |
 | `/hy0210:reply-pr-comment` | 擬 PR 留言回覆草稿：語氣平實，不自動貼上 |
+| `/hy0210:pr-explain-review` | 審別人的 PR：先不切分支解釋變更與驗證步驟 → 同意後切分支 → code review，結果寫成暫存 md 並自動開啟 |
 
 ## 更新流程
 
