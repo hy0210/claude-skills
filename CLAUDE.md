@@ -4,6 +4,8 @@
 
 - 不擅自 commit。
 - 使用者要求 commit and push 時，直接執行 commit 與 push，不再詢問確認。
+- 目前在 `main` 時，先開 feature 分支再 commit；`main` 受 hook 保護，直接 commit 會被擋。
+- push 後直接用 `mesh:create-pr` 開 PR，不再詢問確認。
 
 ## 版號
 
